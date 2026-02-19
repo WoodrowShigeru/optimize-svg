@@ -13,6 +13,7 @@
 * Added CLI.
 * Introduced namespaces.
 * Added unittests.
+* Optimzed: avoided warning in PHP8 environment.
 
 
 　​

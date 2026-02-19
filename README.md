@@ -5,7 +5,7 @@
 
 Reduces filesize by removing unnecessary characters.
 
-* Remove elements that are hidden (`display:none`).
+* Remove elements that are hidden.
 * Remove whitespace between nodes.
 * Remove redundant namespace declarations.
 
@@ -99,7 +99,7 @@ You can use a directory with many \*.SVG files as input – you just have to do 
 // ✖ will throw an Exception.
 $optimizer = new Optimizer('./unoptimized-dir', './output-dir');
 
-// ✔ please use it like this.
+// ✔ use it like this.
 Optimizer::processDir('./unoptimized-dir', './output-dir');
 ```
 
@@ -121,15 +121,14 @@ $ php -f {path}/optimize-svg/cli.php ./unoptimized.svg ./clean.svg
 $ sudo -uwww-data php -f {path}/optimize-svg/cli.php  ./unoptimized.svg  ./clean.svg
 
 # directory.
-$ sudo -uwww-data php -f {path}/optimize-svg/cli.php  ./unoptimized-dir  ./output-dir
+$ php -f {path}/optimize-svg/cli.php  ./unoptimized-dir  ./output-dir
 
 # configurations.
-$ sudo -uwww-data php -f {path}/optimize-svg/cli.php  \
- ./unoptimized.svg  ./clean.svg  keep-whitespace
+$ php -f {path}/optimize-svg/cli.php  ./unoptimized.svg  ./clean.svg  \
+  keep-whitespace
 
-$ sudo -uwww-data php -f {path}/optimize-svg/cli.php  \
- ./unoptimized.svg  ./clean.svg  keep-whitespace,keep-hidden-nodes
-
+$ php -f {path}/optimize-svg/cli.php  ./unoptimized.svg  ./clean.svg  \
+ keep-whitespace,keep-hidden-nodes
 ```
 
 
@@ -138,7 +137,7 @@ $ sudo -uwww-data php -f {path}/optimize-svg/cli.php  \
 ## Configuration
 
 `CONFIG_KEEP_HIDDEN_NODES`
-: Do not remove hidden nodes.
+: Do not remove hidden nodes (`display:none`).
 
 `CONFIG_KEEP_WHITESPACE`
 : Do note remove whitespace between nodes.

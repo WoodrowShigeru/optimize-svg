@@ -22,7 +22,7 @@ list($script, $input, $output, $flags) = array_pad($argv, 4, NULL);
 
 
 // config.
-$flags = mb_strtoupper($flags, 'UTF-8');
+$flags = mb_strtoupper($flags ?? '', 'UTF-8');
 $flags = preg_filter('/-/', '_', $flags) ?? $flags;
 $flags = explode(',', $flags);
 
