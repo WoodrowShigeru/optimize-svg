@@ -145,6 +145,9 @@ $ php -f {path}/optimize-svg/cli.php  ./unoptimized.svg  ./clean.svg  \
 `CONFIG_KEEP_NAMESPACES`
 : Do note remove redundant namespaces (`xmlns` attributes with same value).
 
+`CONFIG_KEEP_EMPTY_GROUPS`
+: Do note remove `<g>` group nodes that are empty.
+
 ```php
 <?php
 

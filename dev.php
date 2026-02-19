@@ -17,23 +17,24 @@ error_reporting(E_ALL);
 
 
 // IVD.
-require_once implode(DIRECTORY_SEPARATOR, [$_SERVER['DOCUMENT_ROOT'], '..', 'ivd', 'autoload.php']);
+require_once str_replace('/', DIRECTORY_SEPARATOR, $_SERVER['DOCUMENT_ROOT'] .'/../ivd/autoload.php');
 
 // optimizer.
-require_once implode(DIRECTORY_SEPARATOR, ['.', 'autoload.php']);
+require_once str_replace('/', DIRECTORY_SEPARATOR, './autoload.php');
 
 
 $config = 0;
 // $config = $config | Optimizer::CONFIG_KEEP_HIDDEN_NODES;
 // $config = $config | Optimizer::CONFIG_KEEP_WHITESPACE;
 // $config = $config | Optimizer::CONFIG_KEEP_NAMESPACES;
+// $config = $config | Optimizer::CONFIG_KEEP_EMPTY_GROUPS;
 
 
 if ($devswitch_test_dirs = FALSE) {
 	// DIRECTORY.
 
-	$input  = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'circles']);
-	$output = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'outdir']);
+	$input  = str_replace('/', DIRECTORY_SEPARATOR, './examples/circles');
+	$output = str_replace('/', DIRECTORY_SEPARATOR, './examples/outdir');
 
 	Optimizer::processDir($input, $output, $config);
 
@@ -45,27 +46,28 @@ if ($devswitch_test_dirs = FALSE) {
 } else {
 	// FILE.
 
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'tiles.svg']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'dice-6.svg']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'circles', 'pink.svg']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'fileperm']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'locked']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'excited-friend.✔']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'nosvg.md']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'sneaky.svg']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'half.svg']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'double.svg']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'circles', 'empty.svg']);
-	// $input = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'output.svg']);
-	$input  = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'circles', 'blue.svg']);
-	$output = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'output.svg']);
-	// $output = implode(DIRECTORY_SEPARATOR, ['.', 'examples', 'locked']);
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/tiles.svg');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/dice-6.svg');
+	$input = str_replace('/', DIRECTORY_SEPARATOR, './examples/circles/pink.svg');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/fileperm');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/locked');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/excited-friend.✔');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/nosvg.md');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/sneaky.svg');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/half.svg');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/double.svg');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/circles/empty.svg');
+	// $input = str_replace('/', DIRECTORY_SEPARATOR, './examples/output.svg');
+	// $input  = str_replace('/', DIRECTORY_SEPARATOR, './examples/circles/blue.svg');
+	$output = str_replace('/', DIRECTORY_SEPARATOR, './examples/output.svg');
+	// $output = str_replace('/', DIRECTORY_SEPARATOR, './examples/locked');
 
 
 	// file testing.
 	$optimizer = new Optimizer($input, $output, $config);
 	$optimizer->optimize();
-	ivd($optimizer->dump());
+	$dumped = $optimizer->dump();
+	ivd($dumped);
 	$optimizer->save();
 }
 

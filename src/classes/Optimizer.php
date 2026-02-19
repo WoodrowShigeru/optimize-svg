@@ -20,9 +20,10 @@ use Exception;
  */
 class Optimizer {
 
-	const CONFIG_KEEP_HIDDEN_NODES	= 0b001;
-	const CONFIG_KEEP_WHITESPACE	= 0b010;
-	const CONFIG_KEEP_NAMESPACES	= 0b100;
+	const CONFIG_KEEP_HIDDEN_NODES	= 0b0001;
+	const CONFIG_KEEP_WHITESPACE	= 0b0010;
+	const CONFIG_KEEP_NAMESPACES	= 0b0100;
+	const CONFIG_KEEP_EMPTY_GROUPS	= 0b1000;
 
 
 	/**
@@ -178,33 +179,41 @@ class Optimizer {
 	}
 
 	/**
-	 * TODO  -- Remove children from a given node if they are hidden.
+	 * Remove children from a given node if they are empty groups.
 	 *
 	 * @param DOMElement|DOMText|DOMDocument $node
 	 *
 	 * @return void
 	 */
-	private function removeEmptyGroup( $node ) {
-
-		return;
+	private function removeEmptyChildren( $node ) {
 
 		if (!($node instanceof DOMElement)) {
 			return;
 		}
 
 
-		// PSEUDOCODE … that's basically it, but need to test.
-		if (
-			$node->tagName !== 'g'
-		||	!empty($node->childNodes)
-		) {
-			return true;
+		/**
+		 * Compare with {@see removeHiddenChildren}.
+		 */
+		$deletables = array_filter(
+			iterator_to_array($node->childNodes),
+			function($node) {
+				return
+					$node instanceof DOMElement
+				&&	strtolower($node->tagName) === 'g'
+				&&	$node->childNodes->length === 0
+				;
+			}
+		);
+
+		foreach ($deletables as $child) {
+			try {
+				$child->parentNode->removeChild($child);
+
+			} catch (Exception $ex) {
+				// no op.
+			}
 		}
-
-		try {
-			$node->parentNode->removeChild($node);
-
-		} catch (Exception $ex) {}
 	}
 
 
@@ -229,11 +238,13 @@ class Optimizer {
 			$this->removeHiddenChildren($node);
 		}
 
-		// TODO  do it yourself: removeEmptyGroups. if `<g>` and no children.
-
 		foreach ($node->childNodes as $child) {
 			$this->recurse($child);
 		};
+
+		if (!($this->options & self::CONFIG_KEEP_EMPTY_GROUPS)) {
+			$this->removeEmptyChildren($node);
+		}
 	}
 
 
