@@ -238,6 +238,14 @@ class Optimizer {
 			$this->removeHiddenChildren($node);
 		}
 
+		// TODO  (cont.) whitespace-in-styles.
+		//
+		// How even? Need to minify the $style->textContent … `exec(sass tmp/in.css tmp/out.css)` ? … Lame.
+		//
+	//	if ($node->tagName === 'style') {
+	//		ivd(($node->textContent));exit;
+	//	}
+
 		foreach ($node->childNodes as $child) {
 			$this->recurse($child);
 		};

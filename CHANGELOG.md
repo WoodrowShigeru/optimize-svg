@@ -7,6 +7,9 @@
 * Made Optimizer more PHP7 compatible. (TODO  testing)
 * Detect hidden state also in inline styles.
 * Added error handling: file permission shenanigans.
+* Optimizer can detect and remove whitespace.
+* Optimizer can detect and remove unnecessary namespace declarations.
+* Optimizer can detect and remove empty groups.
 * Added ability to configure, with following directives.
 	* `CONFIG_KEEP_HIDDEN_NODES`
 	* `CONFIG_KEEP_WHITESPACE`

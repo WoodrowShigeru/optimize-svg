@@ -8,6 +8,7 @@ Reduces filesize by removing unnecessary characters.
 * Remove elements that are hidden.
 * Remove whitespace between nodes.
 * Remove redundant namespace declarations.
+* Remove empty groups.
 
 Example input:
 
